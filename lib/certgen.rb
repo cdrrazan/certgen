@@ -29,8 +29,10 @@ module Certgen
   #
   # @param domain [String] The apex or subdomain to secure.
   # @param email [String] Contact email for the ACME registration.
-  # @return [Boolean] Returns true if the process completes without exception.
+  # @return [void] Certificate files are written to ~/.ssl_output/<domain>/.
   # @raise [Certgen::Error] if validation or API protocols fail.
+  # @example Issue a production certificate from a Ruby script
+  #   Certgen.generate(domain: 'example.com', email: 'admin@example.com')
   def self.generate(domain:, email:)
     Certgen::Generator.new(
       domain: domain,
