@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in Certgen doesn't work the way it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please don't paste private keys, certificates or real account details here.
+        Security problems go through [SECURITY.md](https://github.com/cdrrazan/certgen/blob/main/SECURITY.md), not a public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact command you ran (with the domain and email replaced) and what you did at each prompt.
+      placeholder: |
+        1. bin/certgen test --domain example.com --email you@example.com
+        2. Added the TXT record and pressed Enter
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Let's Encrypt environment
+      options:
+        - test (staging)
+        - generate (production)
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Terminal output, ideally re-run with `DEBUG=1` for the backtrace.
+      render: shell
+  - type: input
+    id: ruby-version
+    attributes:
+      label: Ruby version
+      description: Output of `ruby -v`
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: macOS 15, Ubuntu 24.04, ...
