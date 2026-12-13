@@ -26,7 +26,10 @@ module Certgen
     # helpful for tracking rate limits and managing existing authorizations.
     ACCOUNT_KEY_PATH = File.expand_path('~/.certgen/acme_account.key')
 
-    # @param domain [String] The apex or subdomain to secure.
+    # Builds a generator for one domain. Nothing touches the network or disk until {#run}.
+    #
+    # @param domain [String] The apex or subdomain to secure. A leading "www." is stripped,
+    #   and both the apex and its www subdomain are included in the certificate.
     # @param email [String] The email used to register or identify the ACME account.
     # @param staging [Boolean] If true, uses the Let's Encrypt staging environment.
     def initialize(domain:, email:, staging: false)
@@ -45,8 +48,10 @@ module Certgen
     end
 
     # Orchestrates the full lifecycle of certificate generation.
-    # This is the primary entry point for the business logic.
+    # This is the primary entry point for the business logic. It blocks on $stdin
+    # while the user creates each DNS TXT record.
     #
+    # @return [void]
     # @raise [Certgen::Error] if any step in the process fails.
     def run
       puts "🚀 Starting certificate generation for: #{@domains.join(', ')}"
@@ -220,7 +225,7 @@ module Certgen
       create_zip(zip_path, [key_path, crt_path, ca_path])
     end
 
-    # Utility method for cross-platform file compression.
+    # Packs the given files into a flat ZIP archive, skipping any that don't exist.
     #
     # @param zip_path [String] Target filesystem path.
     # @param files [Array<String>] Paths of files to include.
