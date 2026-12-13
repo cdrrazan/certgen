@@ -14,7 +14,7 @@ source 'https://rubygems.org'
 gem 'acme-client', '~> 2.0.21'
 
 # Provides support for generating .zip bundles from certificate files.
-gem 'rubyzip', '~> 2.4'
+gem 'rubyzip', '~> 3.7'
 
 # Resilient HTTP transport layers with retry logic for ACME server reliability.
 gem 'faraday-net_http', '~> 3.4'
