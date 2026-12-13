@@ -21,7 +21,7 @@ gem 'faraday-net_http', '~> 3.4'
 gem 'faraday-retry', '~> 2.3'
 
 # Standard utility libraries for processing JSON payloads and system logging.
-gem 'json', '~> 2.11'
+gem 'json', '~> 3.2'
 gem 'logger', '~> 1.7'
 
 # --- Development & Testing Tools ---
