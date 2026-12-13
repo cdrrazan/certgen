@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# Executables keep LF so the shebang works on every platform.
+bin/* text eol=lf
+
+Gemfile.lock linguist-generated

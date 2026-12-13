@@ -25,3 +25,6 @@ lib/certgen/version.rb
 # ACME / CertGen specific
 .certgen/
 .ssl_output/
+
+# Claude Code personal overrides
+CLAUDE.local.md
